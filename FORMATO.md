@@ -11,7 +11,7 @@ el contexto del paso. Extensible a recetas de cocina («huele a
 quemado», foto de las lentejas).
 
 Reproductor: `index.html`. Tutoriales como datos:
-`tutorial-expres.json` (tu primer asistente local),
+`tutorial-expres.json` (tu primer asistente local, `?t=expres`),
 `tutorial-lentejas.json` (receta de ejemplo, `?t=lentejas`) y
 `tutorial-cerebrito.json` (IA diminuta en móvil/tableta,
 `?t=cerebrito`). Publicado en https://javacasm.github.io/pulgarcito/

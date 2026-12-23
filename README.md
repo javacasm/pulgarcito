@@ -11,7 +11,7 @@ error o una captura para preguntar a una IA local.
 
 ## Tutoriales
 
-- [Tutorial exprés: tu primer asistente local en 15 minutos](https://javacasm.github.io/pulgarcito/)
+- [Tutorial exprés: tu primer asistente local en 15 minutos](https://javacasm.github.io/pulgarcito/?t=expres)
   (`tutorial-expres.json`), del curso
   [«Crea tu agente local»](https://javacasm.github.io/curso-ia-local/).
 - [Lentejas estofadas](https://javacasm.github.io/pulgarcito/?t=lentejas)
