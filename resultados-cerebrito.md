@@ -116,3 +116,33 @@ probar, resumir y jugar, comprobando siempre lo que afirma.
 El tamaño manda dos veces: en saber y en saber razonar. El 1.7B
 pensando acierta el cálculo; el 0.6B ni pensando. Y el contexto
 acumulado se paga en espera inicial, sobre todo en el móvil.
+
+## 2026-12-23 · Tablet Lenovo de Mariluz · Qwen3 1.7B Q8_0
+
+Primera probadora cercana: Mariluz siguió el tutorial en su tablet
+y mandó las capturas a su Muse, que nos pasó los resultados.
+
+- Equipo: Lenovo Idea Tab Pro (TB373FU), 8 GB de RAM, MediaTek
+  Dimensity 8300, Android 16.
+- Modelo: Qwen3-1.7B-Q8_0, el mismo del Redmi.
+- **Velocidad: entre 14,16 y 15,83 tokens/s**, con la primera
+  respuesta en **menos de 1,4 segundos**.
+- Mini examen: las preguntas previas, correctas según su Muse. La
+  de calcular (60 km en 40 minutos) primero salió mal, 30 km/h, y
+  al repetirla acertó: **90 km/h**.
+- No consta: modo avión, batería antes/después, calor ni
+  dificultades siguiendo el tutorial.
+
+### La tabla crece
+
+| Equipo y modelo | Velocidad | Primera palabra |
+| --- | ---: | ---: |
+| Redmi Note 13 4G · Qwen3 1.7B Q8_0 | 5,16 tokens/s | 4.961 ms |
+| Lenovo Idea Tab Pro · Qwen3 1.7B Q8_0 | 14,16–15,83 tokens/s | <1.400 ms |
+| iPad 9ª gen. · Qwen3 0.6B Q8_0 | 37,07 tokens/s | 1.284 ms |
+
+Aquí sí hay comparación pura de hardware: mismo modelo 1.7B en el
+Redmi y en el tablet, y el Dimensity 8300 va unas **tres veces más
+rápido** que el Snapdragon 685, empezando a responder en menos de
+un segundo y medio frente a casi cinco. El chip manda tanto como
+el tamaño del modelo.
