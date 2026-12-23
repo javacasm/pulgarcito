@@ -72,3 +72,47 @@ acierta la definición, aunque se acerca más.
 Para gente cercana, la lección práctica es elegir según el equipo y
 no fiarse por la fluidez: a estos tamaños, el cerebrito sirve para
 probar, resumir y jugar, comprobando siempre lo que afirma.
+
+## 2026-12-23 (noche) · Modo avión y mini examen
+
+### Redmi Note 13 4G · Qwen3 1.7B Q8_0
+
+- Repetida la primera pregunta con el móvil cargando: **5,33
+  tokens/s**, 4.464 ms hasta la primera palabra, misma respuesta y
+  mismo error. Cargar no influye de forma apreciable; el límite es
+  el Snapdragon 685 moviendo 1,83 GB de modelo.
+- Sin conexión responde igual (5,08 tokens/s) y llega a la
+  conclusión correcta —no necesita internet—, aunque repite el
+  error de «idioma específico». Ojo al tiempo hasta la primera
+  palabra: **14.194 ms**, porque arrastraba la conversación
+  anterior en el contexto y tuvo que releerla. Cada turno añadido
+  hace más lenta la espera inicial.
+- Mini examen: el resumen condensa de verdad y la contraseña
+  segura para un niño de diez años está muy bien explicada en tres
+  frases. La de calcular, con `/no_think`, **falla: 15 km/h**
+  (lo correcto es 90), aunque obedece el formato de solo número y
+  unidad.
+- Repetida la de calcular con **Think** encendido: piensa paso a
+  paso (60÷40=1,5; 1,5×60=90) y **acierta: 90**, aunque se le
+  olvida la unidad. Sin pensar, adivina; pensando en voz alta,
+  calcula. El precio es tiempo a 5 tokens/s.
+
+### iPad de 9ª generación · Qwen3 0.6B Q8_0
+
+- Sin conexión responde a unos **33 tokens/s**, pero su explicación
+  no dice nada: «sin conexión a internet, la respuesta se realiza
+  sin conexión». Demuestra que funciona sin internet, no sabe
+  explicar por qué.
+- Mini examen: resumen aprobado justo (casi copia el original),
+  contraseña aprobada con tropiezos («clara, lengua» por «larga»)
+  y cálculo **suspendido: 60 km/h**, sin obedecer lo de responder
+  solo con número y unidad.
+- Con **Think** encendido tampoco: **1,5 km/h** (el 60÷40 sin
+  convertir a horas) y empezó a responder en 205 ms, sin caja de
+  razonamiento: en el 0.6B el modo pensar ni siquiera sale.
+
+### Conclusión de la noche
+
+El tamaño manda dos veces: en saber y en saber razonar. El 1.7B
+pensando acierta el cálculo; el 0.6B ni pensando. Y el contexto
+acumulado se paga en espera inicial, sobre todo en el móvil.
