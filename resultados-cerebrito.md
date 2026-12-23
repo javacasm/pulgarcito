@@ -129,7 +129,9 @@ y mandó las capturas a su Muse, que nos pasó los resultados.
   respuesta en **menos de 1,4 segundos**.
 - Mini examen: las preguntas previas, correctas según su Muse. La
   de calcular (60 km en 40 minutos) primero salió mal, 30 km/h, y
-  al repetirla acertó: **90 km/h**.
+  al repetirla **con el modo Think activado** acertó: **90 km/h**.
+  Corrección de Jose, que estaba presente: el acierto fue por
+  pensar en voz alta, igual que en su Redmi.
 - No consta: modo avión, batería antes/después, calor ni
   dificultades siguiendo el tutorial.
 
