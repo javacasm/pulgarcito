@@ -11,6 +11,8 @@ main{max-width:58rem;margin:0 auto;padding:1rem}
 .progreso{height:.55rem;background:var(--azul-claro);border-radius:1rem;overflow:hidden;margin:.8rem 0 .3rem}
 .progreso div{height:100%;background:var(--verde);width:0;transition:width .45s ease}
 .cuenta{color:var(--suave);font-size:.92rem}
+.pista-gesto{display:none;text-align:center;color:var(--suave);font-size:.88rem;margin-top:.7rem}
+@media (pointer:coarse){.pista-gesto{display:block}}
 .retomado{display:none;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.45rem;color:var(--suave);font-size:.92rem}
 .retomado.visible{display:flex}
 .retomado button{border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);border-radius:999px;padding:.3rem .8rem;cursor:pointer}
@@ -73,7 +75,7 @@ dialog#creditos .cerrar{float:right;border:0;background:transparent;color:var(--
 @media (max-width:600px){.tarjeta{padding:1.1rem}{header{flex-wrap:nowrap}header .titulo{font-size:.86rem;line-height:1.3}.controles-cabecera{flex:none}header button{padding:.4rem .55rem}.panel-ayuda input[type=file]{font-size:.88rem}}
 @media (max-width:480px){.acciones button{flex:1}.temporizador .reloj{font-size:1.35rem}}
 </style></head><body>
-<header><span class="titulo" id="cabecera">🍞 Pulgarcito paso a paso · v0.3.5</span><span class="controles-cabecera"><button id="letra-menos" aria-label="Reducir tamaño" title="Reducir tamaño">A−</button><button id="letra-mas" aria-label="Aumentar tamaño" title="Aumentar tamaño">A+</button><button id="tema" aria-label="Cambiar tema claro u oscuro">☾</button></span></header>
+<header><span class="titulo" id="cabecera">🍞 Pulgarcito paso a paso · v0.3.6</span><span class="controles-cabecera"><button id="letra-menos" aria-label="Reducir tamaño" title="Reducir tamaño">A−</button><button id="letra-mas" aria-label="Aumentar tamaño" title="Aumentar tamaño">A+</button><button id="tema" aria-label="Cambiar tema claro u oscuro">☾</button></span></header>
 <main>
 <div class="progreso"><div id="barra"></div></div><div class="fila-cuenta"><div class="cuenta" id="cuenta">Cargando tutorial…</div><label class="atajo">Ir a <select id="atajo-pasos" aria-label="Ir directamente a un paso"><option value="-1">Portada</option></select></label></div><div class="retomado" id="retomado"><span id="retomado-texto"></span><button id="empezar-cero" type="button">Empezar de cero</button></div>
 <section class="tarjeta" id="tarjeta"><h1 id="titulo-paso">Cargando…</h1><div id="cuerpo"></div>
@@ -91,7 +93,7 @@ dialog#creditos .cerrar{float:right;border:0;background:transparent;color:var(--
 <button id="preguntar">Preguntar a mi IA local</button><button id="copiar-consulta">Copiar consulta preparada</button>
 <div class="respuesta" id="respuesta"></div>
 </div>
-<div class="acciones"><button id="anterior">← Anterior</button><button class="hecho" id="hecho">Hecho, siguiente →</button></div>
+<p class="pista-gesto" id="pista-gesto">← desliza para retroceder · desliza para avanzar →</p><div class="acciones"><button id="anterior">← Anterior</button><button class="hecho" id="hecho">Hecho, siguiente →</button></div>
 </section></main>
 <footer id="pie"><span>🍞 <strong>Pulgarcito paso a paso</strong></span><button class="pie-boton" id="abrir-creditos" type="button">ⓘ Créditos y otros tutoriales</button><a href="https://javacasm.github.io/curso-ia-local/">Curso «Crea tu agente local»</a></footer>
 <dialog id="creditos" aria-labelledby="creditos-titulo"><button class="cerrar" id="cerrar-creditos" type="button" aria-label="Cerrar">×</button><h2 id="creditos-titulo">Créditos y otros tutoriales</h2><div id="creditos-texto"></div><p><strong>Pulgarcito paso a paso</strong> es el reproductor de tutoriales: siempre el mismo, y lo que cambia es el fichero de datos de cada tutorial.</p><p>Otros tutoriales: <a href="?t=expres">tutorial exprés</a>, <a href="?t=lentejas">lentejas estofadas</a> y <a href="?t=cerebrito">cerebrito de bolsillo</a>.</p></dialog>
@@ -246,6 +248,21 @@ function pintar(){
 $('atajo-pasos').onchange=e=>{const destino=Number(e.target.value);direccion=destino<paso?-1:1;paso=destino;pintar();scrollTo({top:0,behavior:'smooth'})};
 $('anterior').onclick=()=>{if(paso>-1){direccion=-1;paso--;pintar()}};
 $('hecho').onclick=()=>{direccion=1;paso=paso>=datos.pasos.length?-1:paso+1;pintar();scrollTo({top:0,behavior:'smooth'})};
+// Gesto táctil: deslizar a la izquierda avanza de paso, a la derecha retrocede.
+// No actúa sobre botones, enlaces ni campos (copiar, variantes, ayuda) ni en la portada genérica.
+let toque=null;
+document.addEventListener('touchstart',e=>{
+  if(!datos||e.touches.length!==1||e.target.closest('button,a,textarea,input,select,dialog')){toque=null;return}
+  const t=e.touches[0];toque={x:t.clientX,y:t.clientY,cuando:Date.now()};
+},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!toque||!datos)return;
+  const t=e.changedTouches[0],dx=t.clientX-toque.x,dy=t.clientY-toque.y,dt=Date.now()-toque.cuando;
+  toque=null;
+  if(dt>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  if(dx<0)$('hecho').click();
+  else if(paso>-1)$('anterior').click();
+},{passive:true});
 document.addEventListener('keydown',e=>{
   if(e.target.matches('textarea,input,select'))return;
   if(e.key==='ArrowRight')$('hecho').click();
@@ -305,6 +322,7 @@ function portadaGenerica(){
   cuerpo.appendChild(lista);
   $('abrir-ayuda').style.display='none';
   document.querySelector('.acciones').style.display='none';
+  $('pista-gesto').style.display='none';
 }
 if(!clave||!TUTORIALES[clave]){portadaGenerica()}else
 fetch(TUTORIALES[clave]).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{
@@ -314,7 +332,7 @@ fetch(TUTORIALES[clave]).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);ret
   datos.pasos.forEach((s,i)=>{const op=document.createElement('option');op.value=String(i);op.textContent=s.titulo;atajo.appendChild(op)});
   const opFin=document.createElement('option');opFin.value=String(datos.pasos.length);opFin.textContent='Hecho';atajo.appendChild(opFin);
   document.title=datos.titulo+' · 🍞 Pulgarcito paso a paso';
-  $('cabecera').textContent='🍞 Pulgarcito paso a paso · '+datos.titulo+' · v0.3.5';
+  $('cabecera').textContent='🍞 Pulgarcito paso a paso · '+datos.titulo+' · v0.3.6';
   if(datos.creditos){const p=document.createElement('p');p.textContent=datos.creditos;$('creditos-texto').appendChild(p)}
   const guardado=leerProgreso();
   const pasoUrl=new URLSearchParams(location.search).get('paso');
