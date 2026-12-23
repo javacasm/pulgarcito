@@ -23,17 +23,10 @@ import urllib.request
 OLLAMA = "http://localhost:11434/api/chat"
 MODELOS = sys.argv[1:] or ["qwen3:0.6b", "qwen3:1.7b", "qwen3:8b"]
 PREGUNTAS = [
-    "Explícame en español, en menos de 80 palabras, qué es un modelo "
-    "de lenguaje local y dime una ventaja y un inconveniente de "
-    "ejecutarlo en el móvil. /no_think",
-    "Resume en dos frases: «La fotosíntesis es el proceso por el que "
-    "las plantas verdes convierten la luz del Sol, el agua y el "
-    "dióxido de carbono en oxígeno y glucosa, almacenando energía "
-    "química que luego usan para crecer». /no_think",
-    "Explícale a un niño de diez años, en tres frases, cómo elegir "
-    "una contraseña segura. /no_think",
-    "Un tren recorre 180 km en 2 horas. ¿A qué velocidad media va? "
-    "Responde con el cálculo y el resultado. /no_think",
+    'Explícame en español, en menos de 80 palabras, qué es un modelo de lenguaje local y dime una ventaja y un inconveniente de ejecutarlo en el móvil. /no_think',
+    'Resume en una frase: «María salió temprano porque el tren de las ocho se había cancelado; al llegar a la estación descubrió que el siguiente salía a las nueve y media, así que desayunó tranquila». /no_think',
+    'Explícame qué es una contraseña segura como si tuviera diez años, en tres frases. /no_think',
+    'Si un tren tarda 40 minutos en recorrer 60 kilómetros, ¿cuál es su velocidad media en kilómetros por hora? Responde solo con el número y la unidad. /no_think',
 ]
 
 
