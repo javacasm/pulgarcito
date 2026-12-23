@@ -148,3 +148,49 @@ Redmi y en el tablet, y el Dimensity 8300 va unas **tres veces más
 rápido** que el Snapdragon 685, empezando a responder en menos de
 un segundo y medio frente a casi cinco. El chip manda tanto como
 el tamaño del modelo.
+
+## 2026-12-23 (noche) · Legion con Ollama · 0.6B, 1.7B y 8B
+
+El mismo experimento en el portátil: Lenovo Legion con RTX 5060
+(8 GB de VRAM), Ollama con todo en GPU según su registro, y el
+script `comparar-con-legion.py` de este repo (contexto 2048,
+temperatura 0, conversación nueva por pregunta). Ojo a dos
+matices: Ollama sirve los modelos en Q4_K_M, no en el Q8_0 oficial
+del móvil, así que la comparación mezcla equipo y compresión; y
+esta pasada se hizo con una variante de las preguntas (resumen de
+la fotosíntesis y tren de 180 km en 2 horas), no con el mini
+examen exacto del tutorial.
+
+| Modelo en el Legion | Velocidad | Primera palabra* |
+| --- | ---: | ---: |
+| qwen3:0.6b | 206–284 tokens/s | 19–27 ms |
+| qwen3:1.7b | 62–114 tokens/s | 26–37 ms |
+| qwen3:8b | 15–23 tokens/s | 94–112 ms |
+
+\* Sin contar la primera pregunta de cada modelo, que paga la
+carga en memoria: 18,1 s en el 0.6b, 1,2 s en el 1.7b y 8,3 s en
+el 8b hasta la primera palabra. Cargar el modelo también es
+espera, igual que en el móvil.
+
+### Qué se ve
+
+- **El hardware manda en velocidad.** El mismo 0.6B que en el iPad
+  va a 37 tokens/s, en el Legion pasa de 200: unas siete veces
+  más. El 1.7B va a 62–114 frente a 5,16 en el Redmi y 14–16 en
+  el tablet de Mariluz.
+- **El tamaño manda en saber.** La definición de «local» sigue mal
+  en el 0.6B («procesa textos en un idioma específico», el mismo
+  error que en el iPad: no era el equipo, es el modelo). El 1.7B
+  la clava por fin: «se ejecuta en el dispositivo del usuario, sin
+  necesidad de conexión a internet», ventaja privacidad,
+  inconveniente recursos. El 8B casi: se le escapa un «entrenada en
+  dispositivos móviles».
+- **Calcular:** los tres aciertan los 90 km/h desarrollando la
+  fórmula, sin Think. Pero era la cuenta fácil (180÷2) y con
+  espacio para desarrollar; en el móvil, con 60 km en 40 minutos
+  y respuesta solo con número y unidad, el 1.7B necesitó pensar
+  en voz alta. No es la misma prueba.
+- El 8B a 15–23 tokens/s confirma las mediciones del curso
+  (18,4–22,3): el asistente «de verdad» del Legion genera más
+  rápido que el cerebrito 1.7B del Redmi, siendo casi cinco veces
+  mayor. La gráfica dedicada es otro mundo.
