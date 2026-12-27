@@ -17,6 +17,10 @@ error o una captura para preguntar a una IA local.
 - [Lentejas estofadas](https://javacasm.github.io/pulgarcito/?t=lentejas)
   (`tutorial-lentejas.json`): la misma idea aplicada a una receta,
   con temporizadores y «qué deberías ver/oler».
+- [🔔 Telefonillo IA](https://javacasm.github.io/pulgarcito/?t=telefonillo)
+  (`tutorial-telefonillo.json`): porterillo con reconocimiento facial
+  con micro:bit, Huskylens y Maqueen en MakeCode, reescrito desde el
+  post de El Cacharreo del 24/06/2025.
 - [📱 Cerebrito de bolsillo](https://javacasm.github.io/pulgarcito/?t=cerebrito)
   (`tutorial-cerebrito.json`): una IA diminuta viviendo en tu móvil
   o tableta, Android, iPhone e iPad. Mediciones reales en
