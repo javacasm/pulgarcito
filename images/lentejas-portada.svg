@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Plato de lentejas estofadas terminado</title>
+  <desc id="descripcion">Una cazuela con lentejas estofadas humeantes, con zanahoria, patata y chorizo, lista para servir.</desc>
+  <rect width="900" height="360" rx="24" fill="#fdf6ec"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+    <!-- vapor -->
+    <path d="M380 78q-14-22 0-40q14-18 0-34" fill="none" stroke="#d8b98a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M450 84q-14-22 0-40q14-18 0-34" fill="none" stroke="#d8b98a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M520 78q-14-22 0-40q14-18 0-34" fill="none" stroke="#d8b98a" stroke-width="7" stroke-linecap="round"/>
+    <!-- asas -->
+    <path d="M238 168q-52 4-52 34q0 30 56 32" fill="none" stroke="#8a5a2b" stroke-width="14"/>
+    <path d="M662 168q52 4 52 34q0 30-56 32" fill="none" stroke="#8a5a2b" stroke-width="14"/>
+    <!-- cazuela -->
+    <path d="M230 150h440l-34 128q-6 24-32 24H296q-26 0-32-24z" fill="#b06a35"/>
+    <path d="M230 150h440l-8 30H238z" fill="#8a4f24"/>
+    <!-- guiso -->
+    <ellipse cx="450" cy="150" rx="220" ry="34" fill="#7a4a21"/>
+    <ellipse cx="450" cy="146" rx="205" ry="29" fill="#96602c"/>
+    <!-- lentejas -->
+    <g fill="#c98d4b">
+      <ellipse cx="330" cy="140" rx="16" ry="8"/><ellipse cx="400" cy="156" rx="16" ry="8"/>
+      <ellipse cx="470" cy="138" rx="16" ry="8"/><ellipse cx="540" cy="154" rx="16" ry="8"/>
+      <ellipse cx="600" cy="140" rx="16" ry="8"/><ellipse cx="365" cy="158" rx="16" ry="8"/>
+      <ellipse cx="505" cy="160" rx="16" ry="8"/>
+    </g>
+    <!-- zanahoria -->
+    <g fill="#e07b2a">
+      <circle cx="368" cy="146" r="13"/><circle cx="528" cy="142" r="13"/><circle cx="452" cy="158" r="12"/>
+    </g>
+    <!-- patata -->
+    <g fill="#f2d492">
+      <rect x="412" y="130" width="34" height="24" rx="8" transform="rotate(-8 429 142)"/>
+      <rect x="562" y="146" width="34" height="24" rx="8" transform="rotate(10 579 158)"/>
+    </g>
+    <!-- chorizo -->
+    <g fill="#a83226" stroke="#7e241b" stroke-width="3">
+      <circle cx="310" cy="154" r="15"/><circle cx="492" cy="146" r="15"/><circle cx="612" cy="156" r="14"/>
+    </g>
+    <!-- laurel -->
+    <path d="M430 140q22-16 40-6q-14 18-40 6z" fill="#4e7a3a"/>
+    <text x="450" y="338" font-size="27" font-weight="700" fill="#5c3a17">Lentejas estofadas, listas para servir</text>
+  </g>
+</svg>
