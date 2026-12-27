@@ -124,8 +124,8 @@
  "subtitulo": "Receta de ejemplo para probar el reproductor de tutoriales (para 4 personas)",
  "titulo": "Lentejas estofadas",
  "portada_imagen": {
-  "src": "images/lentejas-portada.svg",
-  "alt": "Cazuela de lentejas estofadas humeantes, listas para servir",
-  "pie": "El resultado final: las lentejas estofadas, listas para servir. Ilustración propia de Pulgarcito."
+  "src": "images/lentejas-portada.webp",
+  "alt": "Cazuela de barro con lentejas estofadas humeantes, con zanahoria, patata, chorizo y laurel, junto a pan rústico y cuchara de madera",
+  "pie": "El resultado final: las lentejas estofadas, listas para servir. Imagen generada con IA para Pulgarcito."
  }
 }
