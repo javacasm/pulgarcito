@@ -4,12 +4,12 @@
   <rect width="900" height="360" rx="24" fill="#fdf6ec"/>
   <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
     <!-- vapor -->
-    <path d="M380 78q-14-22 0-40q14-18 0-34" fill="none" stroke="#d8b98a" stroke-width="7" stroke-linecap="round"/>
-    <path d="M450 84q-14-22 0-40q14-18 0-34" fill="none" stroke="#d8b98a" stroke-width="7" stroke-linecap="round"/>
-    <path d="M520 78q-14-22 0-40q14-18 0-34" fill="none" stroke="#d8b98a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M380 92q-12-18 0-34q12-16 0-30" fill="none" stroke="#d8b98a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M450 96q-12-18 0-34q12-16 0-30" fill="none" stroke="#d8b98a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M520 92q-12-18 0-34q12-16 0-30" fill="none" stroke="#d8b98a" stroke-width="7" stroke-linecap="round"/>
     <!-- asas -->
-    <path d="M238 168q-52 4-52 34q0 30 56 32" fill="none" stroke="#8a5a2b" stroke-width="14"/>
-    <path d="M662 168q52 4 52 34q0 30-56 32" fill="none" stroke="#8a5a2b" stroke-width="14"/>
+    <path d="M244 166q-58 2-58 36q0 34 62 34" fill="none" stroke="#8a5a2b" stroke-width="14"/>
+    <path d="M656 166q58 2 58 36q0 34-62 34" fill="none" stroke="#8a5a2b" stroke-width="14"/>
     <!-- cazuela -->
     <path d="M230 150h440l-34 128q-6 24-32 24H296q-26 0-32-24z" fill="#b06a35"/>
     <path d="M230 150h440l-8 30H238z" fill="#8a4f24"/>

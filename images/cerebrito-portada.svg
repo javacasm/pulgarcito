@@ -18,10 +18,10 @@
     <path d="M420 232l6-14 12 14z" fill="#e3f0fb"/>
     <text x="450" y="257" font-size="20" font-weight="700" fill="#14508c">¡Hola! Sin wifi</text>
     <!-- modo avión -->
-    <circle cx="640" cy="110" r="42" fill="#ffffff" stroke="#c9dcee" stroke-width="3"/>
-    <path d="M640 82l8 20 22 8-6 8-24-6-6 18-8 4 2-20-14 4-4-8 16-8 4-16z" fill="#14508c" transform="rotate(18 640 110)"/>
-    <text x="640" y="182" font-size="21" font-weight="700" fill="#17324f">modo avión</text>
-    <text x="640" y="208" font-size="19" fill="#4a6a86">y sigue respondiendo</text>
+    <circle cx="660" cy="110" r="42" fill="#ffffff" stroke="#c9dcee" stroke-width="3"/>
+    <path d="M660 82l8 20 22 8-6 8-24-6-6 18-8 4 2-20-14 4-4-8 16-8 4-16z" fill="#14508c" transform="rotate(18 660 110)"/>
+    <text x="660" y="182" font-size="21" font-weight="700" fill="#17324f">modo avión</text>
+    <text x="660" y="208" font-size="18" fill="#4a6a86">y responde igual</text>
     <text x="252" y="150" font-size="23" font-weight="700" fill="#17324f">Qwen3</text>
     <text x="252" y="178" font-size="19" fill="#4a6a86">0.6B / 1.7B</text>
     <text x="252" y="206" font-size="19" fill="#4a6a86">en PocketPal</text>
