@@ -19,7 +19,9 @@ micro:bit y Huskylens, `?t=telefonillo`). Publicado en https://javacasm.github.i
 
 ## Formato de datos (un JSON por tutorial)
 
-Tutorial: `titulo`, `subtitulo`, `intro`, `materiales` (lista previa),
+Tutorial: `titulo`, `subtitulo`, `portada_imagen` (opcional, imagen
+del resultado final en la portada: `src`, `alt`, `pie`), `intro`,
+`materiales` (lista previa),
 `creditos` (autoría/referencias, norma del usuario) y `final`.
 
 Cada paso, todo opcional salvo `titulo` y `texto`. `texto` puede ser
