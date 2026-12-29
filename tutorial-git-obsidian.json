@@ -9,13 +9,12 @@
  "intro": [
   "Vas a escribir en Obsidian como siempre y cada cambio quedará guardado en un repositorio Git —en tu ordenador y, si quieres, en GitHub— con historial completo: qué cambiaste, cuándo, y la posibilidad de volver atrás. Sin abrir la terminal en el día a día.",
   "Qué vas a usar, y por qué: Obsidian, que ya es tu editor de notas; Git, el sistema de historial que usan los programadores; y el complemento comunitario «Git» de Vinzent03, gratuito y de código abierto, porque Obsidian no trae Git de serie y el complemento usa el Git instalado en tu ordenador. GitHub guarda la copia fuera de casa.",
-  "Tres palabras antes de empezar. Repositorio (repo): la carpeta de tus notas con su historial; una bóveda puede ser un repo. Commit: una foto guardada de la carpeta en un momento dado, con un mensaje. Pull y push: pull trae los cambios de GitHub y push sube los tuyos; el complemento puede hacer ambos solo.",
   "Aviso en llano: Git no es Dropbox. Mueve los cambios en paquetes (commits) y, si editas lo mismo en dos sitios a la vez, puede haber conflicto. En un solo ordenador es comodísimo; entre varios, coge el hábito de «traer antes de escribir, guardar al terminar».",
   "Tutorial pensado para Linux Mint, con notas para Windows y móvil en los pasos donde importa."
  ],
  "materiales": [
   "Obsidian instalado",
-  "Git 2.29 o superior (se comprueba en el paso 2)",
+  "Git 2.29 o superior (se comprueba en el paso 3)",
   "Una cuenta de GitHub, si quieres copia fuera del ordenador",
   "Diez minutos y una copia de seguridad de la bóveda"
  ],
@@ -29,7 +28,34 @@
  ],
  "pasos": [
   {
-   "titulo": "1. Copia de seguridad",
+   "titulo": "1. Conceptos básicos de Git, en llano",
+   "texto": [
+    "Git guarda la historia de una carpeta foto a foto, para ver qué cambió y volver atrás. Lo creó Linus Torvalds en 2005 para el núcleo Linux y hoy es el estándar de la programación; con notas en Markdown funciona igual de bien, porque son texto plano.",
+    "Las piezas, una a una:"
+   ],
+   "puntos": [
+    "Repositorio (repo): la carpeta de tus notas con su historial dentro, en una subcarpeta oculta llamada .git. Borrar .git borra la historia, no las notas.",
+    "Fichero modificado: lo has tocado desde la última foto. Git lo sabe comparando el contenido, no la fecha.",
+    "Área de preparación (staging): la bandeja donde pones los cambios que entrarán en la próxima foto. En el complemento, «stage» es meter en la bandeja y «unstage», sacar.",
+    "Commit: la foto guardada, con autor, fecha y un mensaje. Cada commit apunta al anterior: así se forma la cadena de la historia.",
+    "Rama (branch): una línea de historia separada para probar algo sin tocar la principal, que suele llamarse main. Para notas personales casi siempre basta main.",
+    "Remoto: la copia del repo en otro sitio, normalmente GitHub. El principal se llama por convenio origin. Clone: descargar un repo remoto con toda su historia.",
+    "Pull: traer los commits nuevos del remoto y mezclarlos con los tuyos. Push: subir los tuyos al remoto.",
+    "Merge (mezcla): juntar dos historias que avanzaron por separado. Si tocaron notas distintas, Git lo hace solo.",
+    "Conflicto: las dos historias cambiaron las mismas líneas de la misma nota y Git no sabe cuál quedarse; te lo marca y eliges tú.",
+    ".gitignore: la lista de ficheros que Git debe ignorar siempre. Diff: la comparación línea a línea entre dos versiones."
+   ],
+   "apartados": [
+    {
+     "titulo": "El ciclo completo, en una frase",
+     "texto": "Escribes → los cambios quedan modificados → los preparas (stage) → haces la foto (commit) → la subes (push); y al empezar en otro sitio, pull para traerla. En Obsidian, Commit-and-sync hace stage + commit + pull + push de una vez, pero conviene saber qué hay debajo."
+    }
+   ],
+   "ver": "Te suenan repo, commit, pull y push: con eso basta para seguir el tutorial.",
+   "ayuda": "No entiendo algún concepto básico de Git"
+  },
+  {
+   "titulo": "2. Copia de seguridad",
    "texto": [
     "Antes de tocar nada, copia la carpeta de tu bóveda a otro sitio: otro disco, una carpeta «copia-2026-12-29», donde quieras.",
     "Tarda un minuto y te quita el miedo a todos los pasos siguientes."
@@ -38,7 +64,7 @@
    "ayuda": "No sé dónde está la carpeta de mi bóveda de Obsidian"
   },
   {
-   "titulo": "2. Comprueba que Git está instalado",
+   "titulo": "3. Comprueba que Git está instalado",
    "texto": "Abre una terminal (en Mint, Ctrl+Alt+T) y pega esto:",
    "comando": "git --version",
    "ver": "Algo como «git version 2.43.0». El complemento pide Git 2.29 o superior.",
@@ -51,7 +77,7 @@
    "ayuda": "Git no está instalado o la versión es antigua"
   },
   {
-   "titulo": "3. Dile a Git quién eres",
+   "titulo": "4. Dile a Git quién eres",
    "texto": "Esto firma tus commits. Pega las dos líneas en la terminal, con tu nombre y tu correo:",
    "comandos": [
     {
@@ -67,7 +93,7 @@
    "ayuda": "El comando git config me da un error"
   },
   {
-   "titulo": "4. Instala el complemento Git en Obsidian",
+   "titulo": "5. Instala el complemento Git en Obsidian",
    "texto": [
     "En Obsidian: Ajustes → Complementos comunitarios. Si están desactivados, pulsa «Activar complementos comunitarios» y confirma.",
     "Pulsa «Explorar» y busca exactamente esto:"
@@ -87,7 +113,7 @@
    "ayuda": "No encuentro el complemento Git de Vinzent03 en Obsidian"
   },
   {
-   "titulo": "5. Convierte tu bóveda en repositorio",
+   "titulo": "6. Convierte tu bóveda en repositorio",
    "texto": "Elige tu caso:",
    "variantes": {
     "Ya tengo el repo en GitHub": {
@@ -103,7 +129,7 @@
    "ayuda": "Obsidian no detecta el repositorio Git de mi bóveda"
   },
   {
-   "titulo": "6. Dile a Git qué no debe guardar",
+   "titulo": "7. Dile a Git qué no debe guardar",
    "texto": [
     "Obsidian guarda en .obsidian/ cosas que cambian solas —qué nota tenías abierta, el tamaño de la ventana— y solo generan ruido y conflictos. Se excluyen con un fichero .gitignore en la raíz de la bóveda.",
     "Con Ctrl+P escribe esto:"
@@ -117,7 +143,7 @@
    "ayuda": "No sé qué poner en el .gitignore de Obsidian"
   },
   {
-   "titulo": "7. Primer guardado: commit y subida",
+   "titulo": "8. Primer guardado: commit y subida",
    "texto": [
     "Antes del primer push, GitHub te pedirá identificarte. En Linux lo más cómodo es resolverlo antes en la terminal con la herramienta oficial de GitHub: pega el comando de la caja, elige HTTPS y acepta que configure Git. A partir de ahí, Obsidian no te pedirá nada. (En Windows, Git Credential Manager te identificará abriendo el navegador.)",
     "Después, en Obsidian, con Ctrl+P:"
@@ -145,7 +171,7 @@
    "ayuda": "El primer commit-and-sync de Obsidian ha fallado"
   },
   {
-   "titulo": "8. Que se haga solo",
+   "titulo": "9. Que se haga solo",
    "texto": "En Ajustes → Git, deja estos tres valores:",
    "puntos": [
     "«Auto commit-and-sync interval (minutes)»: pon 10 y cada diez minutos guardará y sincronizará solo. Pon 0 para desactivarlo.",
@@ -157,7 +183,36 @@
    "ayuda": "El guardado automático de Git en Obsidian no se dispara"
   },
   {
-   "titulo": "9. Si un día hay conflicto",
+   "titulo": "10. Cómo ver la vista de Git en Obsidian",
+   "texto": [
+    "El complemento tiene un panel propio, la vista de control de versiones (source control view), donde se ve el estado del repo sin terminal.",
+    "Se abre con el icono de la ramita con nodos en la barra lateral izquierda, o con Ctrl+P escribiendo exactamente esto:"
+   ],
+   "comando": "Git: Open source control view",
+   "puntos": [
+    "Arriba, la rama actual —normalmente main— y cuántos commits vas por delante o por detrás del remoto.",
+    "Los ficheros modificados, agrupados: «Staged changes» (en la bandeja, listos para la foto) y «Changes» (modificados pero aún no preparados), cada uno con su letra: M modificado, A añadido, D borrado.",
+    "Al pasar el ratón sobre un fichero: + para prepararlo (stage), − para sacarlo de la bandeja, y un icono para descartar el cambio —este con cuidado: lo descartado no se recupera—.",
+    "La caja del mensaje de commit y el botón para hacer el commit solo de lo preparado, y botones de pull y push para sincronizar a mano.",
+    "Vistas hermanas con Ctrl+P: «Git: Open history view» (commits de la nota abierta, para ver o recuperar versiones) y «Git: Open diff view» (líneas añadidas en verde y quitadas en rojo; también se abre al hacer clic en un fichero modificado)."
+   ],
+   "apartados": [
+    {
+     "titulo": "Prueba rápida para verla funcionar",
+     "texto": "Abre la vista de Git, edita una nota cualquiera y vuelve al panel: la nota aparece como M en «Changes». Haz clic en ella y verás el diff de lo que acabas de escribir. Si luego haces Commit-and-sync, la lista se vacía: todo guardado."
+    }
+   ],
+   "ver": "El panel muestra tu rama (main) y tus ficheros modificados con su letra M, A o D.",
+   "errores": [
+    {
+     "sintoma": "No aparece el icono de la ramita en la barra lateral",
+     "rescate": "Comprueba en Ajustes → Complementos comunitarios que «Git» de Vinzent03 está instalado y activado. Mientras tanto, la vista se abre igual con Ctrl+P y «Git: Open source control view»."
+    }
+   ],
+   "ayuda": "No consigo abrir la vista de Git en Obsidian"
+  },
+  {
+   "titulo": "11. Si un día hay conflicto",
    "texto": [
     "Pasa cuando la misma nota cambió en dos sitios. El complemento te lo dirá y la nota quedará marcada con líneas «<<<<<<< HEAD», «=======» y «>>>>>>> origin/main» separando tu versión de la otra.",
     "No es un desastre: edita la nota dejando el texto bueno, borra las líneas de marcas y vuelve a guardar con el comando de la caja. La costumbre que lo evita: pull al empezar, commit-and-sync al terminar, sobre todo si alternas ordenadores."
