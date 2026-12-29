@@ -62,3 +62,7 @@ herramientas y modelos que usa. Pulgarcito nació dentro del curso
 y se independizó el 23/12/2026.
 
 Licencia: [CC BY-SA 4.0](LICENSE.md), como el curso.
+
+- [🗃️ Git con Obsidian](https://javacasm.github.io/pulgarcito/?t=gitobsidian)
+  (`tutorial-git-obsidian.json`): bóveda de Obsidian con historial Git y copia en GitHub,
+  con el complemento Git de Vinzent03.

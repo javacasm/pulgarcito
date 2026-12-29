@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Tu bóveda de Obsidian se guarda en Git y se sincroniza con GitHub">
+<rect width="1200" height="560" fill="#f4f1ea"/>
+<rect x="70" y="110" width="300" height="300" rx="24" fill="#ffffff" stroke="#7c5cbf" stroke-width="6"/>
+<path d="M220 160 L290 260 L250 380 L190 380 L150 260 Z" fill="#7c5cbf"/>
+<path d="M220 160 L220 380 M150 260 L290 260" stroke="#ffffff" stroke-width="5" fill="none"/>
+<text x="220" y="465" font-family="sans-serif" font-size="34" font-weight="bold" fill="#333333" text-anchor="middle">Tu bóveda</text>
+<path d="M400 260 L520 260" stroke="#555555" stroke-width="7"/><path d="M520 260 L490 240 M520 260 L490 280" stroke="#555555" stroke-width="7" fill="none"/>
+<text x="460" y="225" font-family="sans-serif" font-size="26" fill="#555555" text-anchor="middle">commit</text>
+<circle cx="640" cy="170" r="34" fill="#f05033"/><circle cx="640" cy="350" r="34" fill="#f05033"/><circle cx="760" cy="260" r="34" fill="#f05033"/>
+<path d="M640 204 L640 316 M640 190 C700 200 730 220 742 242 M640 330 C700 320 730 300 742 278" stroke="#f05033" stroke-width="9" fill="none"/>
+<text x="700" y="465" font-family="sans-serif" font-size="34" font-weight="bold" fill="#333333" text-anchor="middle">Git: historial</text>
+<path d="M830 260 L950 260" stroke="#555555" stroke-width="7"/><path d="M950 260 L920 240 M950 260 L920 280" stroke="#555555" stroke-width="7" fill="none"/>
+<text x="890" y="225" font-family="sans-serif" font-size="26" fill="#555555" text-anchor="middle">push</text>
+<rect x="980" y="110" width="170" height="300" rx="24" fill="#24292f"/>
+<circle cx="1065" cy="230" r="58" fill="#ffffff"/>
+<circle cx="1043" cy="218" r="8" fill="#24292f"/><circle cx="1087" cy="218" r="8" fill="#24292f"/>
+<path d="M1035 255 Q1065 278 1095 255" stroke="#24292f" stroke-width="7" fill="none" stroke-linecap="round"/>
+<text x="1065" y="465" font-family="sans-serif" font-size="34" font-weight="bold" fill="#333333" text-anchor="middle">GitHub</text>
+</svg>

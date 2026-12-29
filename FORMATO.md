@@ -15,7 +15,8 @@ Reproductor: `index.html`. Tutoriales como datos:
 `tutorial-lentejas.json` (receta de ejemplo, `?t=lentejas`) y
 `tutorial-cerebrito.json` (IA diminuta en móvil/tableta,
 `?t=cerebrito`) y `tutorial-telefonillo.json` (telefonillo IA con
-micro:bit y Huskylens, `?t=telefonillo`). Publicado en https://javacasm.github.io/pulgarcito/
+micro:bit y Huskylens, `?t=telefonillo`) y `tutorial-git-obsidian.json`
+(bóveda de Obsidian con Git, `?t=gitobsidian`). Publicado en https://javacasm.github.io/pulgarcito/
 
 ## Formato de datos (un JSON por tutorial)
 

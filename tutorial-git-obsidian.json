@@ -1,0 +1,170 @@
+{
+ "titulo": "🗃️ Git con Obsidian",
+ "subtitulo": "Tu bóveda con historial y copia en GitHub, sin tocar la terminal en el día a día",
+ "portada_imagen": {
+  "src": "images/git-obsidian-portada.svg",
+  "alt": "Esquema: tu bóveda de Obsidian se guarda en un repositorio Git y se sincroniza con GitHub",
+  "pie": "El resultado final: escribes en Obsidian y Git guarda el historial, también en GitHub. Esquema propio de Pulgarcito."
+ },
+ "intro": [
+  "Vas a escribir en Obsidian como siempre y cada cambio quedará guardado en un repositorio Git —en tu ordenador y, si quieres, en GitHub— con historial completo: qué cambiaste, cuándo, y la posibilidad de volver atrás. Sin abrir la terminal en el día a día.",
+  "Qué vas a usar, y por qué: Obsidian, que ya es tu editor de notas; Git, el sistema de historial que usan los programadores; y el complemento comunitario «Git» de Vinzent03, gratuito y de código abierto, porque Obsidian no trae Git de serie y el complemento usa el Git instalado en tu ordenador. GitHub guarda la copia fuera de casa.",
+  "Tres palabras antes de empezar. Repositorio (repo): la carpeta de tus notas con su historial; una bóveda puede ser un repo. Commit: una foto guardada de la carpeta en un momento dado, con un mensaje. Pull y push: pull trae los cambios de GitHub y push sube los tuyos; el complemento puede hacer ambos solo.",
+  "Aviso en llano: Git no es Dropbox. Mueve los cambios en paquetes (commits) y, si editas lo mismo en dos sitios a la vez, puede haber conflicto. En un solo ordenador es comodísimo; entre varios, coge el hábito de «traer antes de escribir, guardar al terminar».",
+  "Tutorial pensado para Linux Mint, con notas para Windows y móvil en los pasos donde importa."
+ ],
+ "materiales": [
+  "Obsidian instalado",
+  "Git 2.29 o superior (se comprueba en el paso 2)",
+  "Una cuenta de GitHub, si quieres copia fuera del ordenador",
+  "Diez minutos y una copia de seguridad de la bóveda"
+ ],
+ "creditos": "Tutorial preparado para Jose Antonio Vacas (@javacasm) el 29/12/2026. Complemento «Git» para Obsidian, de Vinzent03: https://github.com/Vinzent03/obsidian-git (documentación: https://github.com/vinzent03/obsidian-git/blob/HEAD/docs/Installation.md). Obsidian: https://obsidian.md · Git: https://git-scm.com · GitHub CLI: https://cli.github.com. Esquema de portada propio de Pulgarcito.",
+ "final": [
+  "¡Bóveda con historial! Escribes, y cada diez minutos el complemento guarda una foto de tus cambios y la sube a GitHub sin que hagas nada.",
+  "El día a día, con Ctrl+P escribiendo «Git»: «Git: Commit-and-sync» para guardar y sincronizar ahora, «Git: Pull» para traer cambios antes de escribir, y «Git: Open source control view» para ver qué ha cambiado fichero a fichero.",
+  "De rescate: «Git: Open history view» muestra el historial de una nota y recupera versiones; «Git: Open diff view» enseña línea a línea qué cambió.",
+  "En el móvil, con cautela: el complemento existe en Android e iOS, pero usa una reimplementación de Git en JavaScript que su propio autor considera experimental (solo HTTPS con token, sin SSH, fallos en bóvedas grandes). Para consultar vale; para escribir a diario, Obsidian Sync o el ordenador.",
+  "Resumen en una frase: instalas el complemento Git de Vinzent03, tu bóveda pasa a ser un repo, y con commit-and-sync automático tienes historial y copia en GitHub sin pensar en ello."
+ ],
+ "pasos": [
+  {
+   "titulo": "1. Copia de seguridad",
+   "texto": [
+    "Antes de tocar nada, copia la carpeta de tu bóveda a otro sitio: otro disco, una carpeta «copia-2026-12-29», donde quieras.",
+    "Tarda un minuto y te quita el miedo a todos los pasos siguientes."
+   ],
+   "ver": "Tienes una copia completa de la bóveda fuera de la carpeta original.",
+   "ayuda": "No sé dónde está la carpeta de mi bóveda de Obsidian"
+  },
+  {
+   "titulo": "2. Comprueba que Git está instalado",
+   "texto": "Abre una terminal (en Mint, Ctrl+Alt+T) y pega esto:",
+   "comando": "git --version",
+   "ver": "Algo como «git version 2.43.0». El complemento pide Git 2.29 o superior.",
+   "errores": [
+    {
+     "sintoma": "«git» no se reconoce como comando",
+     "rescate": "En Linux Mint se instala con: sudo apt install git — pégalo en la terminal, escribe tu contraseña y repite la comprobación. En Windows, instálalo desde git-scm.com con las opciones por defecto y deja marcado «Git Credential Manager» (GitHub Desktop solo no basta)."
+    }
+   ],
+   "ayuda": "Git no está instalado o la versión es antigua"
+  },
+  {
+   "titulo": "3. Dile a Git quién eres",
+   "texto": "Esto firma tus commits. Pega las dos líneas en la terminal, con tu nombre y tu correo:",
+   "comandos": [
+    {
+     "etiqueta": "Tu nombre",
+     "texto": "git config --global user.name \"javacasm\""
+    },
+    {
+     "etiqueta": "Tu correo",
+     "texto": "git config --global user.email \"javacasm@gmail.com\""
+    }
+   ],
+   "ver": "Sin mensajes de error: la terminal vuelve al prompt en silencio. Eso es que ha ido bien.",
+   "ayuda": "El comando git config me da un error"
+  },
+  {
+   "titulo": "4. Instala el complemento Git en Obsidian",
+   "texto": [
+    "En Obsidian: Ajustes → Complementos comunitarios. Si están desactivados, pulsa «Activar complementos comunitarios» y confirma.",
+    "Pulsa «Explorar» y busca exactamente esto:"
+   ],
+   "comando": "Git",
+   "puntos": [
+    "Elige el complemento «Git» de Vinzent03: fíjate en el autor, hay otros con nombres parecidos.",
+    "Pulsa «Instalar» y luego «Activar»."
+   ],
+   "ver": "Un icono nuevo en la barra lateral izquierda y, en Ajustes, una sección «Git» al final de la lista.",
+   "errores": [
+    {
+     "sintoma": "El complemento dice que no encuentra Git",
+     "rescate": "Casi seguro es el empaquetado: si instalaste Obsidian como Snap, la caja de Snap le impide acceder a Git. Flatpak puede funcionar, pero la vía recomendada por el autor es el AppImage oficial de obsidian.md."
+    }
+   ],
+   "ayuda": "No encuentro el complemento Git de Vinzent03 en Obsidian"
+  },
+  {
+   "titulo": "5. Convierte tu bóveda en repositorio",
+   "texto": "Elige tu caso:",
+   "variantes": {
+    "Ya tengo el repo en GitHub": {
+     "comando": "git clone https://github.com/javacasm/curso-ia-local.git",
+     "nota": "Si la carpeta ya es un clon —como tu clon del curso, donde editas en Obsidian—, no hay que inicializar nada: abre esa carpeta como bóveda y el complemento detecta el repo solo. Si aún no lo tienes clonado, pega el comando en la terminal (cambia la dirección por la de tu repo) y luego, en Obsidian, «Abrir carpeta como bóveda» eligiendo esa carpeta."
+    },
+    "Bóveda nueva sin repo": {
+     "comando": "Git: Initialize a new repo",
+     "nota": "Primero crea en GitHub un repositorio privado y vacío: sin README, sin .gitignore, sin licencia, y copia su dirección (del tipo https://github.com/javacasm/mis-notas.git). Después, en Obsidian, abre la paleta de comandos con Ctrl+P y pega el comando de la caja. Otra vez Ctrl+P, escribe «Git: Edit remotes» y añade un remoto llamado origin con la dirección que copiaste."
+    }
+   },
+   "ver": "El complemento Git deja de decir que no hay repositorio: su icono y la vista de control de código responden sin error.",
+   "ayuda": "Obsidian no detecta el repositorio Git de mi bóveda"
+  },
+  {
+   "titulo": "6. Dile a Git qué no debe guardar",
+   "texto": [
+    "Obsidian guarda en .obsidian/ cosas que cambian solas —qué nota tenías abierta, el tamaño de la ventana— y solo generan ruido y conflictos. Se excluyen con un fichero .gitignore en la raíz de la bóveda.",
+    "Con Ctrl+P escribe esto:"
+   ],
+   "comando": "Git: Edit .gitignore",
+   "puntos": [
+    "En el fichero que se abre, pega estas cuatro líneas y guarda: .obsidian/workspace.json · .obsidian/workspace-mobile.json · .obsidian/cache · .trash/",
+    "El resto de .obsidian/ —tus ajustes y complementos— sí conviene guardarlo: así otro ordenador hereda tu Obsidian tal cual."
+   ],
+   "ver": "El .gitignore de la bóveda contiene esas cuatro líneas.",
+   "ayuda": "No sé qué poner en el .gitignore de Obsidian"
+  },
+  {
+   "titulo": "7. Primer guardado: commit y subida",
+   "texto": [
+    "Antes del primer push, GitHub te pedirá identificarte. En Linux lo más cómodo es resolverlo antes en la terminal con la herramienta oficial de GitHub: pega el comando de la caja, elige HTTPS y acepta que configure Git. A partir de ahí, Obsidian no te pedirá nada. (En Windows, Git Credential Manager te identificará abriendo el navegador.)",
+    "Después, en Obsidian, con Ctrl+P:"
+   ],
+   "comandos": [
+    {
+     "etiqueta": "En la terminal, una sola vez",
+     "texto": "gh auth login"
+    },
+    {
+     "etiqueta": "En Obsidian, con Ctrl+P",
+     "texto": "Git: Commit-and-sync"
+    }
+   ],
+   "puntos": [
+    "Commit-and-sync hace tres cosas en orden: guarda una foto de tus cambios (commit), trae lo que haya en GitHub (pull) y sube lo tuyo (push)."
+   ],
+   "ver": "Entra en tu repo en github.com: tus notas están allí, con la hora del commit de hace un momento.",
+   "errores": [
+    {
+     "sintoma": "GitHub rechaza la subida por identificación",
+     "rescate": "Repite «gh auth login» en la terminal eligiendo HTTPS y aceptando configurar Git; en Windows comprueba que Git Credential Manager quedó instalado. Luego repite «Git: Commit-and-sync»."
+    }
+   ],
+   "ayuda": "El primer commit-and-sync de Obsidian ha fallado"
+  },
+  {
+   "titulo": "8. Que se haga solo",
+   "texto": "En Ajustes → Git, deja estos tres valores:",
+   "puntos": [
+    "«Auto commit-and-sync interval (minutes)»: pon 10 y cada diez minutos guardará y sincronizará solo. Pon 0 para desactivarlo.",
+    "«Pull on startup»: actívalo; al abrir Obsidian trae lo último.",
+    "«Commit message»: el mensaje automático. Algo como «vault backup: {{date}}» sirve; el complemento sustituye la fecha."
+   ],
+   "comando": "vault backup: {{date}}",
+   "ver": "A los diez minutos de escribir algo, en github.com aparece un commit nuevo sin que hayas tocado nada.",
+   "ayuda": "El guardado automático de Git en Obsidian no se dispara"
+  },
+  {
+   "titulo": "9. Si un día hay conflicto",
+   "texto": [
+    "Pasa cuando la misma nota cambió en dos sitios. El complemento te lo dirá y la nota quedará marcada con líneas «<<<<<<< HEAD», «=======» y «>>>>>>> origin/main» separando tu versión de la otra.",
+    "No es un desastre: edita la nota dejando el texto bueno, borra las líneas de marcas y vuelve a guardar con el comando de la caja. La costumbre que lo evita: pull al empezar, commit-and-sync al terminar, sobre todo si alternas ordenadores."
+   ],
+   "comando": "Git: Commit-and-sync",
+   "ver": "La nota queda limpia, sin marcas, y el commit sube a GitHub.",
+   "ayuda": "Tengo un conflicto de Git en una nota de Obsidian y no sé resolverlo"
+  }
+ ]
+}
